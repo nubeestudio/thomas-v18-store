@@ -157,6 +157,78 @@
             </div>
             <button class="checkout-btn" onclick="openCheckout('prod_webhook_tester_001', 'WooCommerce Webhook Tester', 14.99)">Checkout</button>
         </div>
+
+        <!-- Business Invoice Tracker -->
+        <div class="product-card">
+            <h3>Business Invoice Tracker</h3>
+            <div class="price">$12.99 USDT TRC20</div>
+            <p>Python tool for tracking invoices, recording payments, identifying overdue amounts, and generating reconciliation reports.</p>
+            <div class="features">
+                <h4>Features:</h4>
+                <ul>
+                    <li>Invoice management with client details</li>
+                    <li>Payment recording against invoices</li>
+                    <li>Overdue invoice identification</li>
+                    <li>Outstanding amount calculation</li>
+                    <li>Summary reporting</li>
+                </ul>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout('prod_invoice_tracker_001', 'Business Invoice Tracker', 12.99)">Checkout</button>
+        </div>
+
+        <!-- Social Media Content Calendar -->
+        <div class="product-card">
+            <h3>Social Media Content Calendar</h3>
+            <div class="price">$9.99 USDT TRC20</div>
+            <p>Python tool for planning, tracking, and managing social media content across multiple platforms.</p>
+            <div class="features">
+                <h4>Features:</h4>
+                <ul>
+                    <li>Planned post management</li>
+                    <li>Platform filtering</li>
+                    <li>Status tracking</li>
+                    <li>Upcoming posts view</li>
+                    <li>Publish status tracking</li>
+                </ul>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout('prod_content_calendar_001', 'Social Media Content Calendar', 9.99)">Checkout</button>
+        </div>
+
+        <!-- Personal Budget Tracker -->
+        <div class="product-card">
+            <h3>Personal Budget Tracker</h3>
+            <div class="price">$7.99 USDT TRC20</div>
+            <p>Python tool for tracking personal income and expenses, categorizing spending, and calculating net savings.</p>
+            <div class="features">
+                <h4>Features:</h4>
+                <ul>
+                    <li>Income entry tracking</li>
+                    <li>Expense entry with categories</li>
+                    <li>Total income and expenses calculation</li>
+                    <li>Expenses by category grouping</li>
+                    <li>Net savings calculation</li>
+                </ul>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout('prod_budget_tracker_001', 'Personal Budget Tracker', 7.99)">Checkout</button>
+        </div>
+
+        <!-- Project Task Manager -->
+        <div class="product-card">
+            <h3>Project Task Manager</h3>
+            <div class="price">$11.99 USDT TRC20</div>
+            <p>Python tool for tracking project tasks, deadlines, priorities, and completion status.</p>
+            <div class="features">
+                <h4>Features:</h4>
+                <ul>
+                    <li>Task management with priorities</li>
+                    <li>Due date tracking</li>
+                    <li>Status filtering</li>
+                    <li>Overdue task identification</li>
+                    <li>Completion marking</li>
+                </ul>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout('prod_task_manager_001', 'Project Task Manager', 11.99)">Checkout</button>
+        </div>
     </div>
 
     <!-- Checkout Modal -->
@@ -203,10 +275,14 @@
         const products = {
             'prod_orderguard_001': { title: 'OrderGuard — WooCommerce Payment Incident Diagnostic', price: 499 },
             'prod_reconciliation_001': { title: 'WooCommerce Payment Reconciliation Spreadsheet Model', price: 79 },
-            'prod_story_001': { title: 'Pariv Taleweavers — Original Children\'s Story Universe (Vol. 1)', price: 12.99 },
+            'prod_story_001': { title: 'Pariv Taleweavers — Children\'s Story Universe (Vol. 1)', price: 12.99 },
             'prod_utility_001': { title: 'DataClean Pro — CSV/Excel Data Cleanup and Automation', price: 299 },
             'prod_debug_analyzer_001': { title: 'WooCommerce Payment Debug Log Analyzer', price: 9.99 },
-            'prod_webhook_tester_001': { title: 'WooCommerce Webhook Tester', price: 14.99 }
+            'prod_webhook_tester_001': { title: 'WooCommerce Webhook Tester', price: 14.99 },
+            'prod_invoice_tracker_001': { title: 'Business Invoice Tracker', price: 12.99 },
+            'prod_content_calendar_001': { title: 'Social Media Content Calendar', price: 9.99 },
+            'prod_budget_tracker_001': { title: 'Personal Budget Tracker', price: 7.99 },
+            'prod_task_manager_001': { title: 'Project Task Manager', price: 11.99 }
         };
 
         function openCheckout(productId, productTitle, price) {
