@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thomas V18 Digital Products Store</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header { background: #1a1a2e; color: #fff; padding: 40px 20px; text-align: center; border-radius: 10px 10px 0 0; margin-bottom: 30px; }
+        header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        header p { font-size: 1.2rem; opacity: 0.9; }
+        .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 40px; }
+        .product-card { background: #fff; border: 1px solid #e0e0e0; border-radius: 10px; padding: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); transition: transform 0.2s; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 5px 20px rgba(0,0,0,0.15); }
+        .product-card h3 { color: #1a1a2e; font-size: 1.4rem; margin-bottom: 10px; }
+        .product-card .price { font-size: 1.8rem; font-weight: bold; color: #4a90e2; margin: 15px 0; }
+        .product-card p { font-size: 0.95rem; color: #666; margin-bottom: 20px; }
+        .product-card .features { font-size: 0.85rem; color: #888; margin-bottom: 20px; }
+        .product-card .features li { margin-bottom: 5px; list-style: none; }
+        .product-card .features li:before { content: "✓ "; color: #4a90e2; font-weight: bold; }
+        .checkout-btn { background: #4a90e2; color: #fff; border: none; padding: 15px 30px; font-size: 1rem; border-radius: 5px; cursor: pointer; width: 100%; text-transform: uppercase; letter-spacing: 1px; transition: background 0.2s; }
+        .checkout-btn:hover { background: #3a7bc8; }
+        .checkout-btn:disabled { background: #ccc; cursor: not-allowed; }
+        .checkout-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; padding: 40px 20px; }
+        .checkout-modal-content { background: #fff; border-radius: 10px; max-width: 500px; margin: 10% auto; padding: 30px; position: relative; }
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; color: #888; }
+        .close-modal:hover { color: #333; }
+        .checkout-modal h2 { color: #1a1a2e; margin-bottom: 20px; text-align: center; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; color: #1a1a2e; }
+        .form-group input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; }
+        .payment-info { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 5px; padding: 20px; margin: 20px 0; }
+        .payment-info h3 { color: #1a1a2e; margin-bottom: 15px; font-size: 1.1rem; }
+        .payment-address { background: #fff; border: 1px solid #ddd; border-radius: 5px; padding: 15px; font-family: monospace; font-size: 0.9rem; word-break: break-all; margin-bottom: 10px; }
+        .amount-display { font-size: 1.3rem; font-weight: bold; color: #4a90e2; margin-bottom: 15px; }
+        .status-message { margin-top: 20px; padding: 15px; border-radius: 5px; display: none; }
+        .status-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .status-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .status-info { background: #e2e3e5; color: #383d41; border: 1px solid #d6d8db; }
+        .disclaimer { font-size: 0.85rem; color: #888; margin-top: 30px; text-align: center; border-top: 1px solid #e0e0e0; padding-top: 20px; }
+        .no-address { background: #fff3cd; color: #856404; border: 1px solid #ffeeba; border-radius: 5px; padding: 15px; margin: 20px 0; text-align: center; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Thomas V18 Digital Products</h1>
+        <p>Original digital products for WooCommerce store owners, small businesses, and creators. All processing is local — no paid APIs, no external services.</p>
+    </header>
+
+    <div class="products">
+        <!-- OrderGuard -->
+        <div class="product-card">
+            <h3>OrderGuard — WooCommerce Payment Incident Diagnostic</h3>
+            <div class="price">$499 USDT TRC20</div>
+            <p>Read-only diagnostic tool that detects inconsistent payment and order states in WooCommerce stores. Analyzes webhook and callback behavior, produces technical evidence reports for store owners experiencing payment failures.</p>
+            <div class="features">
+                <h4>Features:</h4>
+                <ul>
+                    <li>WooCommerce payment state inconsistency detection</li>
+                    <li>Webhook and callback behavior analysis</li>
+                    <li>Technical evidence report generation</li>
+                    <li>Payment gateway compatibility checking</li>
+                    <li>Incident timeline reconstruction</li>
+                </ul>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout('prod_orderguard_001', 'OrderGuard — WooCommerce Payment Incident Diagnostic', 499)">Checkout</button>
+        </div>
+
+        <!-- WooCommerce Payment Reconciliation -->
+        <div class="product-card">
+            <h3>WooCommerce Payment Reconciliation Spreadsheet Model</h3>
+            <div class="price">$79 USDT TRC20</div>
+            <p>Spreadsheet-compatible reconciliation model for WooCommerce store owners to track payments across multiple gateways, identify discrepancies between orders and payouts, and prepare financial reconciliation reports.</p>
+            <div class="features">
+                <h4>Features:</h4>
+                <ul>
+                    <li>WooCommerce orders CSV import</li>
+                    <li>Payment gateway payouts CSV import</li>
+                    <li>Transaction ID matching</li>
+                    <li>Unmatched order/payout identification</li>
+                    <li>Reconciliation gap calculation</li>
+                    <li>CSV report generation</li>
+                </ul>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout('prod_reconciliation_001', 'WooCommerce Payment Reconciliation Spreadsheet Model', 79)">Checkout</button>
+        </div>
+
+        <!-- Pariv Taleweavers -->
+        <div class="product-card">
+            <h3>Pariv Taleweavers — Original Children's Story Universe (Vol. 1)</h3>
+            <div class="price">$12.99 USDT TRC20</div>
+            <p>Original children's storytelling brand featuring 4 distinctive recurring characters, 3 age-appropriate stories (ages 4-8), consistent visual identity, strong narrative structure with moral lessons. Available in EPUB format.</p>
+            <div class="features">
+                <h4>Features:</h4>
+                <ul>
+                    <li>4 original recurring characters with consistent visual identity</li>
+                    <li>3 age-appropriate stories (ages 4-8)</li>
+                    <li>Strong narrative structure with moral lessons</li>
+                    <li>Professional editing and illustration planning</li>
+                    <li>EPUB format</li>
+                </ul>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout('prod_story_001', 'Pariv Taleweavers — Original Children's Story Universe (Vol. 1)', 12.99)">Checkout</button>
+        </div>
+
+        <!-- DataClean Pro -->
+        <div class="product-card">
+            <h3>DataClean Pro — CSV/Excel Data Cleanup and Automation</h3>
+            <div class="price">$299 USDT TRC20</div>
+            <p>Specialized digital utility for CSV/Excel data cleanup, supplier catalog repair, and small business workflow automation. Validates data structure, identifies inconsistencies, and produces cleaned output with audit trails.</p>
+            <div class="features">
+                <h4>Features:</h4>
+                <ul>
+                    <li>CSV/Excel data structure validation</li>
+                    <li>Supplier catalog repair and normalization</li>
+                    <li>Duplicate detection and removal</li>
+                    <li>Data inconsistency reporting</li>
+                    <li>Audit trail for all changes</li>
+                    <li>Batch processing for large files</li>
+                </ul>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout('prod_utility_001', 'DataClean Pro — CSV/Excel Data Cleanup and Automation', 299)">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-modal-content">
+            <span class="close-modal" onclick="closeCheckout()">&times;</span>
+            <h2 id="modalProductTitle">Checkout</h2>
+            
+            <div id="paymentAddressNotice" class="no-address">
+                <strong>Payment address not yet configured.</strong> Please contact the store owner to enable USDT TRC20 payments.
+            </div>
+
+            <div id="paymentForm" style="display: none;">
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label for="customerEmail">Your Email Address</label>
+                        <input type="email" id="customerEmail" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="amountDisplay">Amount</label>
+                        <input type="text" id="amountDisplay" readonly style="background: #f8f9fa;">
+                    </div>
+                    <div class="payment-info">
+                        <h3>Send USDT (TRC20) to:</h3>
+                        <div class="amount-display" id="paymentAmount"></div>
+                        <div class="payment-address" id="paymentAddress"></div>
+                        <p style="font-size: 0.85rem; color: #666; margin-top: 10px;">Include your email address in the transaction memo/note. Wait for 1 TRON block confirmation.</p>
+                    </div>
+                    <button type="submit" class="checkout-btn" id="submitPayment">I Have Sent Payment</button>
+                </form>
+                <div class="status-message" id="statusMessage"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="disclaimer">
+        <p>All products are original digital creations. All processing is local — no paid APIs, no external services, no external model training. Payments are made via USDT TRC20 on the TRON blockchain. Product delivery occurs after payment is confirmed on-chain.</p>
+    </div>
+
+    <script>
+        let currentProduct = null;
+        let trxAddress = null; // Will be set when owner configures TRON address
+
+        const products = {
+            'prod_orderguard_001': { title: 'OrderGuard — WooCommerce Payment Incident Diagnostic', price: 499 },
+            'prod_reconciliation_001': { title: 'WooCommerce Payment Reconciliation Spreadsheet Model', price: 79 },
+            'prod_story_001': { title: 'Pariv Taleweavers — Original Children\'s Story Universe (Vol. 1)', price: 12.99 },
+            'prod_utility_001': { title: 'DataClean Pro — CSV/Excel Data Cleanup and Automation', price: 299 }
+        };
+
+        function openCheckout(productId, productTitle, price) {
+            currentProduct = { id: productId, title: productTitle, price: price };
+            
+            document.getElementById('modalProductTitle').textContent = productTitle;
+            document.getElementById('amountDisplay').value = price + ' USDT';
+            document.getElementById('paymentAmount').textContent = price + ' USDT';
+            
+            const notice = document.getElementById('paymentAddressNotice');
+            const form = document.getElementById('paymentForm');
+            const addressDiv = document.getElementById('paymentAddress');
+            
+            if (trxAddress) {
+                notice.style.display = 'none';
+                form.style.display = 'block';
+                addressDiv.textContent = trxAddress;
+            } else {
+                notice.style.display = 'block';
+                form.style.display = 'none';
+            }
+            
+            document.getElementById('checkoutModal').style.display = 'block';
+            document.getElementById('statusMessage').style.display = 'none';
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkoutModal').style.display = 'none';
+            currentProduct = null;
+            document.getElementById('checkoutForm').reset();
+            document.getElementById('statusMessage').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target === document.getElementById('checkoutModal')) {
+                closeCheckout();
+            }
+        }
+
+        // Set TRON address (called by store owner)
+        window.setTrxAddress = function(address) {
+            trxAddress = address;
+            const notice = document.getElementById('paymentAddressNotice');
+            const form = document.getElementById('paymentForm');
+            const addressDiv = document.getElementById('paymentAddress');
+            
+            if (address) {
+                notice.style.display = 'none';
+                form.style.display = 'block';
+                addressDiv.textContent = address;
+            }
+        };
+
+        // Handle payment submission
+        document.getElementById('checkoutForm').onsubmit = function(e) {
+            e.preventDefault();
+            const email = document.getElementById('customerEmail').value;
+            const btn = document.getElementById('submitPayment');
+            const status = document.getElementById('statusMessage');
+            
+            btn.disabled = true;
+            btn.textContent = 'Verifying payment...';
+            status.style.display = 'block';
+            status.className = 'status-message status-info';
+            status.textContent = 'Checking TRON blockchain for your payment...';
+            
+            // In production, this would call the checkout system API
+            // For now, show instructions
+            status.textContent = 'Payment verification requires owner configuration of TRON address. Please contact the store owner with your transaction details.';
+            btn.textContent = 'Contact Store Owner';
+            btn.onclick = function() {
+                window.location.href = 'mailto:support@pariv.one?subject=Payment Verification - ' + currentProduct.id + '&body=Transaction ID: [Enter your TRON transaction ID]%0AProduct: ' + currentProduct.title + '%0AAmount: $' + currentProduct.price + ' USDT%0AEmail: ' + email;
+            };
+        };
+    </script>
+</body>
+</html>
